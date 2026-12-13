@@ -4,19 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <title>CRUD-Persons - Etape 6</title>
-    <!-- On garde la même feuille de style que le TP4_2 -->
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
     <div id="table_container">
-
-        <!-- Liens vers les formulaires (ajout / suppression / JSON) -->
-        <div id="nav_links" style="margin-bottom:15px;">
-            <a href="/addPerson">➕ Ajouter une personne</a> |
-            <a href="/deletePerson">🗑️ Supprimer des personnes</a> |
-            <a href="/dataJson">📄 Voir JSON</a>
-        </div>
 
         <table id="table_persons">
             <thead>
@@ -25,34 +17,45 @@
                     <th>Nom</th>
                     <th>Prénom</th>
                     <th>Points</th>
+                    <th class="col_chkbox">Select</th>
                 </tr>
             </thead>
             <tbody id="table_body">
-                <!--
-                    Ici on utilise une boucle for de Jinja2 (vue dans le slide 45)
-                    pour parcourir la liste 'persons' passée par Flask.
-                    loop.index permet d'obtenir le numéro de ligne (1, 2, ...)
-                -->
+                <!-- Boucle Jinja2 (slide 45) -->
                 {% for person in persons %}
                 <tr class="row">
                     <td class="col_number">{{ loop.index }}</td>
                     <td class="col_text">{{ person.nom }}</td>
                     <td class="col_text">{{ person.prenom }}</td>
                     <td class="col_number">{{ person.points }}</td>
+                    <td class="col_chkbox">
+                        <input type="checkbox" name="selected_ids" value="{{ person.id }}">
+                    </td>
                 </tr>
                 {% endfor %}
             </tbody>
             <tfoot>
                 <tr>
-                    <!-- Affichage du nombre de lignes calculé côté serveur -->
-                    <td colspan="2" id="row_count">{{ row_count }} ligne(s)</td>
-                    <!-- Affichage du total des points calculé côté serveur -->
+                    <td colspan="3" id="row_count">{{ row_count }} ligne(s)</td>
                     <td colspan="2" id="total_points" class="total-cell">
                         Total point(s) = {{ total_points }}
                     </td>
                 </tr>
             </tfoot>
         </table>
+
+        <div id="container_btn">
+
+            <a href="/dataJson">
+                <button class="btn-consol">Console tableaux</button>
+            </a>
+            <a href="/deletePerson">
+                <button class="btn-del">Supprimer</button>
+            </a>
+            <a href="/addPerson">
+                <button class="btn-add">Ajouter</button>
+            </a>
+        </div>
 
     </div>
 </body>

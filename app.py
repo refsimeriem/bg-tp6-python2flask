@@ -9,9 +9,9 @@ app = Flask(__name__)
 
 
 persons = [
-    {"nom": "nom-1", "prenom": "prenom-1", "points": 5},
-    {"nom": "nom-2", "prenom": "prenom-2", "points": 10},
-    {"nom": "nom-3", "prenom": "prenom-3", "points": 15},
+    {"id" : 1 ,"nom": "nom-1", "prenom": "prenom-1", "points": 5},
+    {"id" : 2 , "nom": "nom-2", "prenom": "prenom-2", "points": 10},
+    {"id" : 3 ,"nom": "nom-3", "prenom": "prenom-3", "points": 15},
 ]
 
 # Compteur d'identifiants (équivalent à la variable 'lignes' en JS)
@@ -45,9 +45,9 @@ def addPerson():
     if request.method == "POST":
         # Récupération des données du formulaire (slide 5 : HTTP/Formulaires)
         # request.form permet de lire les champs POST
-        nom = request.form.get("input_nom", "").strip()
-        prenom = request.form.get("input_prenom", "").strip()
-        points_str = request.form.get("input_points", "").strip()
+        nom = request.form.get("nom", "").strip()
+        prenom = request.form.get("prenom", "").strip()
+        points_str = request.form.get("points", "").strip()
 
         # Validation basique (comme le alert() du TP4_2)
         if nom and prenom and points_str.isdigit():
@@ -70,11 +70,11 @@ def deletePerson():
     if request.method == "POST":
         # Récupération des IDs cochés dans le formulaire
         # getlist permet de récupérer plusieurs valeurs pour un même nom
-        ids_to_delete = request.form.getlist("selected_ids")
+        id_to_delete = request.form.get("Id")
 
         # On parcourt la liste par compréhension (boucle for, slide 45)
         # et on garde uniquement les personnes dont l'id n'est pas coché
-        persons[:] = [p for p in persons if str(p["id"]) not in ids_to_delete]
+        persons[:] = [p for p in persons if str(p["id"]) not in id_to_delete]
 
         return index()
 

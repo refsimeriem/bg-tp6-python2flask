@@ -31,6 +31,7 @@ td {
     border: 1px solid #ddd;
 }
 
+
 .col_number {
     text-align: center;
     width: 60px;
@@ -51,12 +52,14 @@ tfoot td {
     background-color: #f2f2f2;
     padding: 10px;
     color: gray;
+
 }
 
 #container_btn {
     display: flex;
     justify-content: flex-end;
     margin-top: 10px;
+    gap: 7px;
 }
 
 button {
@@ -72,6 +75,10 @@ button {
     background-color: #28a745;
 }
 
+.btn-consol {
+    background-color: #e9a03a;
+}
+
 .btn-del {
     background-color: #dc3545;
 }
@@ -81,5 +88,97 @@ button {
 }
 
 .total-cell {
+    text-align: left;
+}
+
+.total-cell {
     text-align: right;
+}
+
+/* Update your existing #form_container */
+#form_container {
+    width: 400px;
+    /* Fixed width so it doesn't stretch */
+    margin: 40px auto;
+    padding: 20px 30px;
+    font-family: Arial, sans-serif;
+    background: #fff;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
+}
+
+/* This makes the label and input sit side-by-side, but stacked on new lines */
+.form-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.form-group label {
+    width: 80px;
+    /* Keeps all labels aligned */
+    font-weight: normal;
+}
+
+.form-group input {
+    flex: 1;
+    /* Makes input take up remaining space */
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* Button Alignment */
+.btn-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+/* Green Ajouter Button */
+.btn-ajouter {
+    background-color: #0077b6;
+    color: #FFFF;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-weight: bold;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+}
+
+.btn-supprimer {
+    background-color: #0077b6;
+    color: #FFFF;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-weight: bold;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+}
+
+#Id {
+
+    flex: 1;
+    /* Makes input take up remaining space */
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+
+}
+
+
+/* Gray Annuler Button */
+.btn-annuler {
+    background-color: #0077b6;
+    color: #FFFF;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-weight: bold;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
 }
